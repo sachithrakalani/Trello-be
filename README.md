@@ -96,3 +96,19 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+# Trello Project
+
+### Connect Postgres SQL Database
+
+First install npm package,
+
+- Install Postgres sql DB - npm install pg
+
+- Install Typeorm - npm install @nestjs/typeorm typeorm
+
+- Install nest js config - npm install @nestjs/config
+
+![alt text](images/img1.png)
+
+![alt text](images/img2.png)
