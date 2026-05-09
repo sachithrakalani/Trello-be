@@ -236,3 +236,11 @@ app.module.ts
 ![alt text](images/img17.png)
 
 ![alt text](images/img18.png)
+
+- Create Boards Entity
+
+![alt text](images/img19.png)
+
+![alt text](images/img20.png)
+
+![alt text](images/img21.png)
