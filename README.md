@@ -244,3 +244,9 @@ app.module.ts
 ![alt text](images/img20.png)
 
 ![alt text](images/img21.png)
+
+![alt text](images/img22.png)
+
+![alt text](images/img23.png)
+
+![alt text](images/img24.png)

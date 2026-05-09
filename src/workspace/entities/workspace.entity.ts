@@ -1,6 +1,14 @@
+import { Boards } from 'src/boards/entities/board.entity';
 import { User } from 'src/users/entities/user.entity';
 import { WorkspaceUser } from 'src/workspace_users/entities/workspace_user.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, CreateDateColumn, OneToMany } from 'typeorm';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  OneToMany,
+} from 'typeorm';
 @Entity({ name: 'workspace' })
 export class Workspace {
   @PrimaryGeneratedColumn()
@@ -17,4 +25,7 @@ export class Workspace {
 
   @OneToMany(() => WorkspaceUser, (workspaceUser) => workspaceUser.workspace)
   workspaceUsers: WorkspaceUser[];
+
+  @OneToMany(() => Boards, (boards) => boards.workspaceId)
+  workspace: Boards[];
 }
