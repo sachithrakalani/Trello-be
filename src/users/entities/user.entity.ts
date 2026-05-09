@@ -22,8 +22,8 @@ export class User {
   password: string;
 
   @Column()
-  workspaceNmae: string;
+  workspaceName: string;
 
   @OneToMany(() => Workspace, (workspace) => workspace.owner)
-  workspaceOwnerId: Workspace;
+  workspaces: Workspace[];
 }

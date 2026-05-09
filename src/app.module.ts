@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
 import { User } from './users/entities/user.entity';
 import { WorkspaceModule } from './workspace/workspace.module';
+import { Workspace } from './workspace/entities/workspace.entity';
 
 @Module({
   imports: [
@@ -20,8 +21,8 @@ import { WorkspaceModule } from './workspace/workspace.module';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities:[User],
-        synchronize:false
+        entities: [User, Workspace],
+        synchronize: false,
       }),
     }),
     UsersModule,

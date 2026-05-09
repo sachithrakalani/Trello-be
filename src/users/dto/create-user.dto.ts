@@ -4,5 +4,5 @@ export class CreateUserDto {
   username: string;
   email: string;
   password: string;
-  workspaceNmae: string;
+  workspaceName: string;
 }
