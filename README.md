@@ -139,3 +139,68 @@ imports: [
 
 ![alt text](images/img3.png)
 
+### Add Migration
+
+- create data-source.ts file and change "synchronize: false" in app.module.ts file.
+
+```tsx
+data - source.ts;
+
+import { DataSource } from 'typeorm';
+import { ConfigService } from '@nestjs/config';
+import { config } from 'dotenv';
+config();
+
+const configService = new ConfigService();
+
+const password = configService.get<string>('DB_PASSWORD');
+if (!password) {
+  throw new Error('DB_PASSWORD is not set in .env file!');
+}
+
+export const AppDataSource = new DataSource({
+  type: 'postgres',
+  host: configService.get<string>('DB_HOST', 'localhost'),
+  port: configService.get<number>('DB_PORT', 5432),
+  username: configService.get<string>('DB_USERNAME', 'postgres'),
+  password,
+  database: configService.get<string>('DB_NAME', 'trello-project-database'),
+
+  entities: ['src/**/*.entity.ts'],
+  migrations: ['src/migrations/**/*.ts'],
+
+  logging: false,
+  synchronize: false,
+  migrationsRun: false,
+});
+```
+
+![alt text](images/img4.png)
+
+```tsx
+app.module.ts
+
+ synchronize: false,
+
+```
+
+![alt text](images/img5.png)
+
+- create a script in package.json file
+
+```tsx
+
+"scripts": {
+ "migration:generate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli migration:generate -d src/data-source.ts",
+
+ "migration:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli migration:run -d src/data-source.ts",
+
+ "migration:revert": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli migration:revert -d src/data-source.ts",
+
+ "migration:create": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli migration:create"
+
+}
+
+```
+
+![alt text](images/img6.png)
