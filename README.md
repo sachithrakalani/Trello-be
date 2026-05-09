@@ -112,3 +112,30 @@ First install npm package,
 ![alt text](images/img1.png)
 
 ![alt text](images/img2.png)
+
+Change the app.module.ts file. This is the configuration for PostgreSQL connection
+
+```tsx
+
+imports: [
+    ConfigModule.forRoot(),
+    TypeOrmModule.forRootAsync({
+      imports:[ConfigModule],
+      inject: [ConfigService],
+      useFactory:(configService: ConfigService) =>({
+        type:'postgres',
+        host: configService.get('DB_HOST'),
+        port: +configService.get('DB_PORT'),
+        username: configService.get('DB_USERNAME'),
+        password: configService.get('DB_PASSWORD'),
+        database: configService.get('DB_NAME'),
+        entities: [],
+        synchronize: true,
+      })
+    }),
+  ],
+
+```
+
+![alt text](images/img3.png)
+
