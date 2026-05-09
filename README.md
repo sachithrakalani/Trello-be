@@ -204,3 +204,14 @@ app.module.ts
 ```
 
 ![alt text](images/img6.png)
+
+### Create Entities
+
+- Create User Entity
+
+![alt text](images/img7.png)
+
+![alt text](images/img8.png)
+
+![alt text](images/img9.png)
+
