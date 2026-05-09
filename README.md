@@ -224,3 +224,13 @@ app.module.ts
 ![alt text](images/img12.png)
 
 ![alt text](images/img13.png)
+
+- Create Workspace User Entity
+
+![alt text](images/img14.png)
+
+![alt text](images/img15.png)
+
+![alt text](images/img16.png)
+
+![alt text](images/img17.png)

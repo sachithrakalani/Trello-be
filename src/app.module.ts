@@ -7,6 +7,8 @@ import { UsersModule } from './users/users.module';
 import { User } from './users/entities/user.entity';
 import { WorkspaceModule } from './workspace/workspace.module';
 import { Workspace } from './workspace/entities/workspace.entity';
+import { WorkspaceUsersModule } from './workspace_users/workspace_users.module';
+import { WorkspaceUser } from './workspace_users/entities/workspace_user.entity';
 
 @Module({
   imports: [
@@ -21,12 +23,13 @@ import { Workspace } from './workspace/entities/workspace.entity';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities: [User, Workspace],
+        entities: [User, Workspace, WorkspaceUser],
         synchronize: false,
       }),
     }),
     UsersModule,
     WorkspaceModule,
+    WorkspaceUsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

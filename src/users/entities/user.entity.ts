@@ -1,5 +1,12 @@
 import { Workspace } from 'src/workspace/entities/workspace.entity';
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import { WorkspaceUser } from 'src/workspace_users/entities/workspace_user.entity';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  CreateDateColumn,
+} from 'typeorm';
 
 @Entity({ name: 'user' })
 export class User {
@@ -24,6 +31,12 @@ export class User {
   @Column()
   workspaceName: string;
 
+  @CreateDateColumn()
+  joinedAt: Date;
+
   @OneToMany(() => Workspace, (workspace) => workspace.owner)
   workspaces: Workspace[];
+
+  @OneToMany(() => WorkspaceUser, (workspaceUser) => workspaceUser.trelloUser)
+  workspaceUsers: WorkspaceUser[];
 }
