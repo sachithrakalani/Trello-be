@@ -1,4 +1,5 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Workspace } from 'src/workspace/entities/workspace.entity';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 
 @Entity({ name: 'user' })
 export class User {
@@ -22,4 +23,7 @@ export class User {
 
   @Column()
   workspaceNmae: string;
+
+  @OneToMany(() => Workspace, (workspace) => workspace.owner)
+  workspaceOwnerId: Workspace;
 }

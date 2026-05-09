@@ -215,3 +215,12 @@ app.module.ts
 
 ![alt text](images/img9.png)
 
+- Create Workspace Entity
+
+![alt text](images/img10.png)
+
+![alt text](images/img11.png)
+
+![alt text](images/img12.png)
+
+![alt text](images/img13.png)
