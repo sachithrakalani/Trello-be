@@ -204,3 +204,49 @@ app.module.ts
 ```
 
 ![alt text](images/img6.png)
+
+### Create Entities
+
+- Create User Entity
+
+![alt text](images/img7.png)
+
+![alt text](images/img8.png)
+
+![alt text](images/img9.png)
+
+- Create Workspace Entity
+
+![alt text](images/img10.png)
+
+![alt text](images/img11.png)
+
+![alt text](images/img12.png)
+
+![alt text](images/img13.png)
+
+- Create Workspace User Entity
+
+![alt text](images/img14.png)
+
+![alt text](images/img15.png)
+
+![alt text](images/img16.png)
+
+![alt text](images/img17.png)
+
+![alt text](images/img18.png)
+
+- Create Boards Entity
+
+![alt text](images/img19.png)
+
+![alt text](images/img20.png)
+
+![alt text](images/img21.png)
+
+![alt text](images/img22.png)
+
+![alt text](images/img23.png)
+
+![alt text](images/img24.png)

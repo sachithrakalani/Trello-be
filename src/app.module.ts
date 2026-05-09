@@ -3,6 +3,14 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersModule } from './users/users.module';
+import { User } from './users/entities/user.entity';
+import { WorkspaceModule } from './workspace/workspace.module';
+import { Workspace } from './workspace/entities/workspace.entity';
+import { WorkspaceUsersModule } from './workspace_users/workspace_users.module';
+import { WorkspaceUser } from './workspace_users/entities/workspace_user.entity';
+import { BoardsModule } from './boards/boards.module';
+import { Boards } from './boards/entities/board.entity';
 
 @Module({
   imports: [
@@ -17,10 +25,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities:[],
-        synchronize:false
+        entities: [User, Workspace, WorkspaceUser, Boards],
+        synchronize: false,
       }),
     }),
+    UsersModule,
+    WorkspaceModule,
+    WorkspaceUsersModule,
+    BoardsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
