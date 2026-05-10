@@ -1,1 +1,4 @@
-export class CreateBoardDto {}
+export class CreateBoardDto {
+    boardName: string;
+    workspaceId: number;
+}

@@ -275,3 +275,13 @@ app.module.ts
 ![alt text](images/img29.png)
 
 ![alt text](images/img30.png)
+
+### Create Boards API's
+
+1. Boards POST API
+
+![alt text](images/img31.png)
+
+![alt text](images/img32.png)
+
+![alt text](images/img33.png)

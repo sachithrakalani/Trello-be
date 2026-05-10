@@ -6,6 +6,7 @@ import {
   Entity,
   ManyToOne,
   PrimaryGeneratedColumn,
+  JoinColumn,
 } from 'typeorm';
 
 @Entity({ name: 'boards' })
@@ -19,6 +20,7 @@ export class Boards {
   @CreateDateColumn()
   joinedAt: Date;
 
-  @ManyToOne(() => Workspace, (workspace) => workspace.workspace)
-  workspaceId: Boards;
+  @ManyToOne(() => Workspace, (workspace) => workspace.boards)
+  @JoinColumn({ name: 'workspaceId' })
+  workspace: Workspace;
 }
