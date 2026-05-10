@@ -253,7 +253,7 @@ app.module.ts
 
 ### Create User API's
 
-1. User POST API
+1. User POST API - user sign-up api
 
 - Add bcrypt hashed password package - npm install bcrypt
 
@@ -266,3 +266,12 @@ app.module.ts
 ![alt text](images/img27.png)
 
 ![alt text](images/img28.png)
+
+2. Auth POST API - user login api
+
+- Add JDT Token - install these libraries -(npm install @nestjs/jwt @nestjs/passport passport passport-jwt
+  npm install @types/passport-jwt -D)
+
+![alt text](images/img29.png)
+
+![alt text](images/img30.png)
