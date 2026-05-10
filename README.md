@@ -250,3 +250,19 @@ app.module.ts
 ![alt text](images/img23.png)
 
 ![alt text](images/img24.png)
+
+### Create User API's
+
+1. User POST API
+
+- Add bcrypt hashed password package - npm install bcrypt
+
+- Create a user signup request that automatically saves workspace data into the workspace table.
+
+![alt text](images/img25.png)
+
+![alt text](images/img26.png)
+
+![alt text](images/img27.png)
+
+![alt text](images/img28.png)
