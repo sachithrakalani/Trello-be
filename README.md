@@ -250,3 +250,38 @@ app.module.ts
 ![alt text](images/img23.png)
 
 ![alt text](images/img24.png)
+
+### Create User API's
+
+1. User POST API - user sign-up api
+
+- Add bcrypt hashed password package - npm install bcrypt
+
+- Create a user signup request that automatically saves workspace data into the workspace table.
+
+![alt text](images/img25.png)
+
+![alt text](images/img26.png)
+
+![alt text](images/img27.png)
+
+![alt text](images/img28.png)
+
+2. Auth POST API - user login api
+
+- Add JDT Token - install these libraries -(npm install @nestjs/jwt @nestjs/passport passport passport-jwt
+  npm install @types/passport-jwt -D)
+
+![alt text](images/img29.png)
+
+![alt text](images/img30.png)
+
+### Create Boards API's
+
+1. Boards POST API
+
+![alt text](images/img31.png)
+
+![alt text](images/img32.png)
+
+![alt text](images/img33.png)

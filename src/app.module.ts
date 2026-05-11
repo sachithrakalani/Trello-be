@@ -11,12 +11,13 @@ import { WorkspaceUsersModule } from './workspace_users/workspace_users.module';
 import { WorkspaceUser } from './workspace_users/entities/workspace_user.entity';
 import { BoardsModule } from './boards/boards.module';
 import { Boards } from './boards/entities/board.entity';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
+      imports: [ConfigModule, AuthModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',

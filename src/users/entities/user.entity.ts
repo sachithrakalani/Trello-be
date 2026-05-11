@@ -20,7 +20,7 @@ export class User {
   lastName: string;
 
   @Column()
-  uasename: string;
+  username: string;
 
   @Column({ unique: true })
   email: string;

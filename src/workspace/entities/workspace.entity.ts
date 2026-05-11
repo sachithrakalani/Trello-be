@@ -26,6 +26,6 @@ export class Workspace {
   @OneToMany(() => WorkspaceUser, (workspaceUser) => workspaceUser.workspace)
   workspaceUsers: WorkspaceUser[];
 
-  @OneToMany(() => Boards, (boards) => boards.workspaceId)
-  workspace: Boards[];
+  @OneToMany(() => Boards, (boards) => boards.workspace)
+  boards: Boards[];
 }

@@ -1,26 +1,37 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateBoardDto } from './dto/create-board.dto';
 import { UpdateBoardDto } from './dto/update-board.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Boards } from './entities/board.entity';
+import { Repository } from 'typeorm';
+import { Workspace } from 'src/workspace/entities/workspace.entity';
 
 @Injectable()
 export class BoardsService {
-  create(createBoardDto: CreateBoardDto) {
-    return 'This action adds a new board';
-  }
+  constructor(
+    @InjectRepository(Boards)
+    private boardRepository: Repository<Boards>,
 
-  findAll() {
-    return `This action returns all boards`;
-  }
+    @InjectRepository(Workspace)
+    private workspaceRepository: Repository<Workspace>,
+  ) {}
 
-  findOne(id: number) {
-    return `This action returns a #${id} board`;
-  }
+  async create(createBoardDto: CreateBoardDto) {
+    const { boardName, workspaceId } = createBoardDto;
 
-  update(id: number, updateBoardDto: UpdateBoardDto) {
-    return `This action updates a #${id} board`;
-  }
+    const workspace = await this.workspaceRepository.findOne({
+      where: { workspaceId },
+    });
 
-  remove(id: number) {
-    return `This action removes a #${id} board`;
+    if (!workspace) {
+      throw new NotFoundException('Workspace not found');
+    }
+
+    const board = this.boardRepository.create({
+      boardName,
+      workspace,
+    });
+
+    return await this.boardRepository.save(board);
   }
 }
