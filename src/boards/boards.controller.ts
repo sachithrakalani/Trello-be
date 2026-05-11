@@ -12,23 +12,23 @@ export class BoardsController {
     return this.boardsService.create(createBoardDto);
   }
 
-  @Get()
-  findAll() {
-    return this.boardsService.findAll();
-  }
+  // @Get()
+  // findAll() {
+  //   return this.boardsService.findAll();
+  // }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.boardsService.findOne(+id);
-  }
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return this.boardsService.findOne(+id);
+  // }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateBoardDto: UpdateBoardDto) {
-    return this.boardsService.update(+id, updateBoardDto);
-  }
+  // @Patch(':id')
+  // update(@Param('id') id: string, @Body() updateBoardDto: UpdateBoardDto) {
+  //   return this.boardsService.update(+id, updateBoardDto);
+  // }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.boardsService.remove(+id);
-  }
+  // @Delete(':id')
+  // remove(@Param('id') id: string) {
+  //   return this.boardsService.remove(+id);
+  // }
 }
