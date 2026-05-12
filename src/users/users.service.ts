@@ -32,7 +32,6 @@ export class UsersService {
       username,
       email,
       password: hashedPassword,
-      workspaceName,
     });
 
     try {

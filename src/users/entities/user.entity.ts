@@ -28,9 +28,6 @@ export class User {
   @Column()
   password: string;
 
-  @Column()
-  workspaceName: string;
-
   @CreateDateColumn()
   joinedAt: Date;
 

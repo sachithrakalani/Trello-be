@@ -29,7 +29,6 @@ export class AuthService {
     const payload = {
       userId: user.userId,
       email: user.email,
-      workspaceName: user.workspaceName,
       firstName: user.firstName,
     };
 
