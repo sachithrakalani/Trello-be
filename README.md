@@ -285,3 +285,102 @@ app.module.ts
 ![alt text](images/img32.png)
 
 ![alt text](images/img33.png)
+
+### Create BoaWorkspace API's
+
+1. Workspace POST API
+
+![alt text](images/img34.png)
+
+![alt text](images/img35.png)
+
+![alt text](images/img36.png)
+
+![alt text](images/img37.png)
+
+![alt text](images/img38.png)
+
+```tsx
+workspace.controller.ts;
+
+import { Controller, Post, Body } from '@nestjs/common';
+import { WorkspaceService } from './workspace.service';
+import { CreateWorkspaceDto } from './dto/create-workspace.dto';
+
+@Controller('workspace')
+export class WorkspaceController {
+  constructor(private readonly workspaceService: WorkspaceService) {}
+
+  @Post()
+  create(@Body() createWorkspaceDto: CreateWorkspaceDto) {
+    return this.workspaceService.create(createWorkspaceDto);
+  }
+}
+```
+
+```tsx
+workspace.module.ts;
+
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreateWorkspaceDto } from './dto/create-workspace.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from 'src/users/entities/user.entity';
+import { Workspace } from './entities/workspace.entity';
+import { WorkspaceUser } from 'src/workspace_users/entities/workspace_user.entity';
+
+@Injectable()
+export class WorkspaceService {
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+
+    @InjectRepository(Workspace)
+    private readonly workspaceRepository: Repository<Workspace>,
+
+    @InjectRepository(WorkspaceUser)
+    private readonly workspaceUserRepository: Repository<WorkspaceUser>,
+  ) {}
+
+  async create(createWorkspaceDto: CreateWorkspaceDto) {
+    const { workspaceName, userId } = createWorkspaceDto;
+
+    const user = await this.userRepository.findOne({
+      where: { userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const workspace = await this.workspaceRepository.create({
+      workspaceName,
+      owner: user,
+    });
+
+    const savedWorkspace = await this.workspaceRepository.save(workspace);
+
+    const workspaceUser = await this.workspaceUserRepository.create({
+      trelloUser: user,
+      workspace: savedWorkspace,
+      role: 'Admin',
+    });
+
+    await this.workspaceUserRepository.save(workspaceUser);
+
+    return {
+      message: 'Workspace created successfully',
+      workspace: savedWorkspace,
+    };
+  }
+}
+```
+
+```tsx
+create-workspace-dto.ts
+
+export class CreateWorkspaceDto {
+  workspaceName: string;
+  userId: number;
+}
+ ```
