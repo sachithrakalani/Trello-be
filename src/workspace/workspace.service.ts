@@ -52,6 +52,17 @@ export class WorkspaceService {
     };
   }
 
+  async getUserWorkspaces(userId: number) {
+    const workspace = await this.workspaceRepository.find({
+      where: {
+        owner: {
+          userId,
+        },
+      },
+    });
+    return workspace;
+  }
+
   findAll() {
     return `This action returns all workspace`;
   }

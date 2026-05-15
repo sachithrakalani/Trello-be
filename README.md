@@ -377,10 +377,43 @@ export class WorkspaceService {
 ```
 
 ```tsx
-create-workspace-dto.ts
+create - workspace - dto.ts;
 
 export class CreateWorkspaceDto {
   workspaceName: string;
   userId: number;
 }
- ```
+```
+
+2.  Get workspaces by user id - GET API
+
+```tsx
+workspace.controller.ts
+
+@Get('user/:userId')
+getUserWorkspaces(@Param('userId') userId: string) {
+  return this.workspaceService.getUserWorkspaces(+userId);
+}
+
+```
+
+```tsx
+
+workspace.service.ts
+
+async getUserWorkspaces(userId: number) {
+  const workspace = await this.workspaceRepository.find({
+    where: {
+      owner: {
+        userId,
+      },
+    },
+  });
+  return workspace;
+}
+
+```
+
+![alt text](images/img39.png)
+
+![alt text](images/img40.png)
