@@ -1,1 +1,4 @@
-export class CreateWorkspaceDto {}
+export class CreateWorkspaceDto {
+  workspaceName: string;
+  userId: number;
+}
