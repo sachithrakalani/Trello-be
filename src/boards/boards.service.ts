@@ -32,6 +32,22 @@ export class BoardsService {
       workspace,
     });
 
-    return await this.boardRepository.save(board);
+    await this.boardRepository.save(board);
+
+    return {
+      message: 'Board created successfully',
+      board: board,
+    };
+  }
+
+  async getBoardsWorkspace(workspaceId: number) {
+    const board = await this.boardRepository.find({
+      where: {
+        workspace: {
+          workspaceId,
+        },
+      },
+    });
+    return board;
   }
 }

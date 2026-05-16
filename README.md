@@ -286,6 +286,16 @@ app.module.ts
 
 ![alt text](images/img33.png)
 
+2. Get Boards by active workspaces id - GET API
+
+![alt text](images/img41.png)
+
+![alt text](images/img42.png)
+
+![alt text](images/img43.png)
+
+![alt text](images/img44.png)
+
 ### Create BoaWorkspace API's
 
 1. Workspace POST API
