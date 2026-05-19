@@ -12,6 +12,8 @@ import { WorkspaceUser } from './workspace_users/entities/workspace_user.entity'
 import { BoardsModule } from './boards/boards.module';
 import { Boards } from './boards/entities/board.entity';
 import { AuthModule } from './auth/auth.module';
+import { ListModule } from './list/list.module';
+import { List } from './list/entities/list.entity';
 
 @Module({
   imports: [
@@ -26,7 +28,7 @@ import { AuthModule } from './auth/auth.module';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities: [User, Workspace, WorkspaceUser, Boards],
+        entities: [User, Workspace, WorkspaceUser, Boards, List],
         synchronize: false,
       }),
     }),
@@ -34,6 +36,7 @@ import { AuthModule } from './auth/auth.module';
     WorkspaceModule,
     WorkspaceUsersModule,
     BoardsModule,
+    ListModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,3 +1,4 @@
+import { List } from 'src/list/entities/list.entity';
 import {} from 'src/users/entities/user.entity';
 import { Workspace } from 'src/workspace/entities/workspace.entity';
 import {
@@ -7,6 +8,7 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 
 @Entity({ name: 'boards' })
@@ -23,4 +25,7 @@ export class Boards {
   @ManyToOne(() => Workspace, (workspace) => workspace.boards)
   @JoinColumn({ name: 'workspaceId' })
   workspace: Workspace;
+
+  @OneToMany(() => List, (list) => list.board)
+  lists: List[];
 }
