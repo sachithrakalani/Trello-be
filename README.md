@@ -251,6 +251,14 @@ app.module.ts
 
 ![alt text](images/img24.png)
 
+- Create List Entity
+
+![alt text](images/img45.png)
+
+![alt text](images/img46.png)
+
+![alt text](images/img47.png)
+
 ### Create User API's
 
 1. User POST API - user sign-up api
