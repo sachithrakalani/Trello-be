@@ -5,6 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Boards } from './entities/board.entity';
 import { Repository } from 'typeorm';
 import { Workspace } from 'src/workspace/entities/workspace.entity';
+import { List } from 'src/list/entities/list.entity';
 
 @Injectable()
 export class BoardsService {
@@ -14,6 +15,9 @@ export class BoardsService {
 
     @InjectRepository(Workspace)
     private workspaceRepository: Repository<Workspace>,
+
+    @InjectRepository(List)
+    private listRepository: Repository<List>,
   ) {}
 
   async create(createBoardDto: CreateBoardDto) {
@@ -32,11 +36,23 @@ export class BoardsService {
       workspace,
     });
 
-    await this.boardRepository.save(board);
+    const savedBoard = await this.boardRepository.save(board);
+
+    const defaultList = ['To Do', 'Doing', 'Done'];
+
+    const list = defaultList.map((listName) =>
+      this.listRepository.create({
+        listName,
+        board: savedBoard,
+      }),
+    );
+
+    await this.listRepository.save(list);
 
     return {
       message: 'Board created successfully',
-      board: board,
+      board: savedBoard,
+      list,
     };
   }
 
