@@ -66,4 +66,19 @@ export class BoardsService {
     });
     return board;
   }
+
+  async findOne(id: number) {
+    const board = await this.boardRepository.findOne({
+      where: {
+        boardId: id,
+      },
+      relations: ['lists'],
+    });
+
+    if (!board) {
+      throw new NotFoundException('Board not found');
+    }
+
+    return board;
+  }
 }

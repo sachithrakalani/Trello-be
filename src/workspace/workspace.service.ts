@@ -59,6 +59,7 @@ export class WorkspaceService {
           userId,
         },
       },
+      relations: ['owner'],
     });
     return workspace;
   }
