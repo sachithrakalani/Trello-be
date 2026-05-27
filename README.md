@@ -451,3 +451,11 @@ async getUserWorkspaces(userId: number) {
 ![alt text](images/img51.png)
 
 ![alt text](images/img52.png)
+
+3. Create List Post API (For Another Lists)
+
+![alt text](images/img53.png)
+
+![alt text](images/img54.png)
+
+![alt text](images/img55.png)
