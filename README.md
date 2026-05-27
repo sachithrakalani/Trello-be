@@ -435,3 +435,27 @@ async getUserWorkspaces(userId: number) {
 ![alt text](images/img39.png)
 
 ![alt text](images/img40.png)
+
+### Create List API's
+
+1. User create board, automatically create default (To Do, Doing, Done) list
+
+![alt text](images/img48.png)
+
+![alt text](images/img49.png)
+
+![alt text](images/img50.png)
+
+2. Get list by board Id
+
+![alt text](images/img51.png)
+
+![alt text](images/img52.png)
+
+3. Create List Post API (For Another Lists)
+
+![alt text](images/img53.png)
+
+![alt text](images/img54.png)
+
+![alt text](images/img55.png)

@@ -1,1 +1,5 @@
-export class CreateListDto {}
+export class CreateListDto {
+  id: number;
+  listName: string;
+  boardId: number;
+}

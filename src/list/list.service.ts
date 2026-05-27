@@ -1,11 +1,43 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateListDto } from './dto/create-list.dto';
 import { UpdateListDto } from './dto/update-list.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { List } from './entities/list.entity';
+import { Repository } from 'typeorm';
+import { Boards } from 'src/boards/entities/board.entity';
 
 @Injectable()
 export class ListService {
-  create(createListDto: CreateListDto) {
-    return 'This action adds a new list';
+  constructor(
+    @InjectRepository(List)
+    private readonly listRepository: Repository<List>,
+
+    @InjectRepository(Boards)
+    private readonly boardRepository: Repository<Boards>,
+  ) {}
+
+  async create(createListDto: CreateListDto) {
+    const { listName, boardId } = createListDto;
+
+    const board = await this.boardRepository.findOne({
+      where: { boardId },
+    });
+
+    if (!board) {
+      throw new NotFoundException('User not found');
+    }
+
+    const list = await this.listRepository.create({
+      listName,
+      board: board,
+    });
+
+    await this.listRepository.save(list);
+
+    return {
+      message: 'Create List Successfully',
+      list,
+    };
   }
 
   findAll() {
