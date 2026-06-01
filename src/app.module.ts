@@ -14,6 +14,8 @@ import { Boards } from './boards/entities/board.entity';
 import { AuthModule } from './auth/auth.module';
 import { ListModule } from './list/list.module';
 import { List } from './list/entities/list.entity';
+import { TaskModule } from './task/task.module';
+import { Task } from './task/entities/task.entity';
 
 @Module({
   imports: [
@@ -28,7 +30,7 @@ import { List } from './list/entities/list.entity';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities: [User, Workspace, WorkspaceUser, Boards, List],
+        entities: [User, Workspace, WorkspaceUser, Boards, List, Task],
         synchronize: false,
       }),
     }),
@@ -37,6 +39,7 @@ import { List } from './list/entities/list.entity';
     WorkspaceUsersModule,
     BoardsModule,
     ListModule,
+    TaskModule,
   ],
   controllers: [AppController],
   providers: [AppService],

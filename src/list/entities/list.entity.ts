@@ -1,5 +1,12 @@
 import { Boards } from 'src/boards/entities/board.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Task } from 'src/task/entities/task.entity';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity({ name: 'list' })
 export class List {
@@ -11,4 +18,7 @@ export class List {
 
   @ManyToOne(() => Boards, (board) => board.lists)
   board: Boards;
+
+  @OneToMany(() => Task, (task) => task.list)
+  listId: List[];
 }
