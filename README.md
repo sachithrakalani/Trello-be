@@ -259,6 +259,14 @@ app.module.ts
 
 ![alt text](images/img47.png)
 
+- Create Task Entity
+
+![alt text](images/img56.png)
+
+![alt text](images/img57.png)
+
+![alt text](images/img58.png)
+
 ### Create User API's
 
 1. User POST API - user sign-up api
