@@ -27,6 +27,6 @@ export class Task {
   @Column({ nullable: true })
   endDate: Date;
 
-  @ManyToOne(()=>List, (list)=>list.listId)
-  list: List
+  @ManyToOne(() => List, (list) => list.listId)
+  list: List;
 }

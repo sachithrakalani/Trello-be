@@ -1,11 +1,47 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { List } from 'src/list/entities/list.entity';
+import { Repository } from 'typeorm';
+import { Task } from './entities/task.entity';
 
 @Injectable()
 export class TaskService {
-  create(createTaskDto: CreateTaskDto) {
-    return 'This action adds a new task';
+  constructor(
+    @InjectRepository(List)
+    private listRepository: Repository<List>,
+
+    @InjectRepository(Task)
+    private taskRepository: Repository<Task>,
+  ) {}
+
+  async create(createTaskDto: CreateTaskDto) {
+    const { taskName, taskDescription, startDate, endDate, listId } =
+      createTaskDto;
+
+    const list = await this.listRepository.findOne({
+      where: { id: listId },
+    });
+
+    if (!list) {
+      throw new NotFoundException('List not found');
+    }
+
+    const task = this.taskRepository.create({
+      taskName,
+      taskDescription,
+      startDate,
+      endDate,
+      list,
+    });
+
+    await this.taskRepository.save(task);
+
+    return {
+      message: 'Task created successfully',
+      task,
+    };
   }
 
   findAll() {
