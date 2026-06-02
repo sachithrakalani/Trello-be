@@ -467,3 +467,15 @@ async getUserWorkspaces(userId: number) {
 ![alt text](images/img54.png)
 
 ![alt text](images/img55.png)
+
+### Create Task API's
+
+1. Create Task Post API
+
+![alt text](images/img59.png)
+
+![alt text](images/img60.png)
+
+![alt text](images/img61.png)
+
+![alt text](images/img62.png)
