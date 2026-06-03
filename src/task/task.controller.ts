@@ -12,6 +12,11 @@ export class TaskController {
     return this.taskService.create(createTaskDto);
   }
 
+  @Get('task/:listId')
+  getBoardsWorkspace(@Param('listId') listId: number) {
+    return this.taskService.getTaskByListId(+listId);
+  }
+
   @Get()
   findAll() {
     return this.taskService.findAll();
