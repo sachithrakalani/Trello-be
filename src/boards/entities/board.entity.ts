@@ -26,6 +26,8 @@ export class Boards {
   @JoinColumn({ name: 'workspaceId' })
   workspace: Workspace;
 
-  @OneToMany(() => List, (list) => list.board)
+  @OneToMany(() => List, (list) => list.board, {
+    cascade: true,
+  })
   lists: List[];
 }

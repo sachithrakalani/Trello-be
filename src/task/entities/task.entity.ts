@@ -27,6 +27,8 @@ export class Task {
   @Column({ nullable: true })
   endDate: Date;
 
-  @ManyToOne(() => List, (list) => list.listId)
+  @ManyToOne(() => List, (list) => list.listId, {
+    onDelete: 'CASCADE',
+  })
   list: List;
 }
