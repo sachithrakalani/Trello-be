@@ -16,7 +16,9 @@ export class List {
   @Column()
   listName: string;
 
-  @ManyToOne(() => Boards, (board) => board.lists)
+  @ManyToOne(() => Boards, (board) => board.lists, {
+    onDelete: 'CASCADE',
+  })
   board: Boards;
 
   @OneToMany(() => Task, (task) => task.list)

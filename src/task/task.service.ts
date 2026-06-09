@@ -44,6 +44,17 @@ export class TaskService {
     };
   }
 
+  async getTaskByListId(id: number) {
+    const task = await this.taskRepository.find({
+      where: {
+        list: {
+          id,
+        },
+      },
+    });
+    return task;
+  }
+
   findAll() {
     return `This action returns all task`;
   }

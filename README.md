@@ -267,6 +267,14 @@ app.module.ts
 
 ![alt text](images/img58.png)
 
+- add onDelete property in oneToMane relationship
+
+![alt text](images/img64.png)
+
+![alt text](images/img65.png)
+
+![alt text](images/img66.png)
+
 ### Create User API's
 
 1. User POST API - user sign-up api
@@ -479,3 +487,7 @@ async getUserWorkspaces(userId: number) {
 ![alt text](images/img61.png)
 
 ![alt text](images/img62.png)
+
+2. Get Task by list Id
+
+![alt text](images/img63.png)
