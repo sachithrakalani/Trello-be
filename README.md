@@ -320,6 +320,10 @@ app.module.ts
 
 ![alt text](images/img44.png)
 
+3. Boards DELETE API
+
+![alt text](images/img67.png)
+
 ### Create BoaWorkspace API's
 
 1. Workspace POST API

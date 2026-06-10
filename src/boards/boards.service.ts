@@ -81,4 +81,18 @@ export class BoardsService {
 
     return board;
   }
+
+  async remove(id: number) {
+    const board = await this.boardRepository.findOne({
+      where: { boardId: id },
+    });
+
+    if (!board) {
+      throw new NotFoundException('Board not found');
+    }
+
+    await this.boardRepository.remove(board);
+
+    return { message: 'Board deleted successfully' };
+  }
 }

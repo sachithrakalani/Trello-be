@@ -35,8 +35,8 @@ export class BoardsController {
   //   return this.boardsService.update(+id, updateBoardDto);
   // }
 
-  // @Delete(':id')
-  // remove(@Param('id') id: string) {
-  //   return this.boardsService.remove(+id);
-  // }
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.boardsService.remove(+id);
+  }
 }
