@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { TaskService } from './task.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
@@ -15,6 +23,11 @@ export class TaskController {
   @Get('task/:listId')
   getBoardsWorkspace(@Param('listId') listId: number) {
     return this.taskService.getTaskByListId(+listId);
+  }
+
+  @Patch(':taskId/move')
+  moveTask(@Param('taskId') taskId: number, @Body('listId') listId: number) {
+    return this.taskService.moveTask(+taskId, listId);
   }
 
   @Get()
