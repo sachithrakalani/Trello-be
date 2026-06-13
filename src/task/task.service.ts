@@ -55,6 +55,28 @@ export class TaskService {
     return task;
   }
 
+  async moveTask(taskId: number, id: number) {
+    const task = await this.taskRepository.findOne({
+      where: { taskId },
+    });
+
+    if (!task) {
+      throw new NotFoundException('Task not found');
+    }
+
+    const list = await this.listRepository.findOne({
+      where: { id },
+    });
+
+    if (!list) {
+      throw new NotFoundException('List not found');
+    }
+
+    task.list = list;
+
+    return this.taskRepository.save(task);
+  }
+
   findAll() {
     return `This action returns all task`;
   }
