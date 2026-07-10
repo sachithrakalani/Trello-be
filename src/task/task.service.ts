@@ -89,7 +89,19 @@ export class TaskService {
     return `This action updates a #${id} task`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+  // remove(id: number) {
+  //   return `This action removes a #${id} task`;
+  // }
+
+  async remove(id: number) {
+    const result = await this.taskRepository.delete(id);
+
+    if (result.affected === 0) {
+      throw new NotFoundException('Task not found');
+    }
+
+    return {
+      message: 'Task deleted successfully',
+    };
   }
 }
